@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Тест</title>
+</head>
+<body>
+    <h1>Список задач</h1>
+    <input type="text" id="taskInput" placeholder="Введите задачу">
+    <button id="addButton">Добавить</button>
+    <ul id="taskList"></ul>
+    <p>Всего задач: <span id="taskCounter">0</span></p>
+
+    <script>
+        const input = document.getElementById('taskInput');
+        const button = document.getElementById('addButton');
+        const list = document.getElementById('taskList');
+        const counter = document.getElementById('taskCounter');
+
+        function updateCounter() {
+            counter.textContent = list.children.length;
+        }
+
+        button.onclick = function() {
+            const text = input.value.trim();
+            if (text === '') {
+                alert('Введите текст!');
+                return;
+            }
+            
+            const li = document.createElement('li');
+            li.textContent = text;
+            
+            const deleteBtn = document.createElement('button');
+            deleteBtn.textContent = 'Удалить';
+            deleteBtn.onclick = function() {
+                li.remove();
+                updateCounter();
+            };
+            
+            li.appendChild(deleteBtn);
+            list.appendChild(li);
+            input.value = '';
+            updateCounter();
+        };
+
+        input.onkeypress = function(e) {
+            if (e.key === 'Enter') {
+                button.click();
+            }
+        };
+
+        updateCounter();
+    </script>
+</body>
+</html>
